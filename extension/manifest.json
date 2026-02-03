@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "StealthVault Pro",
+  "version": "1.0.0",
+  "description": "Luckfox StealthVault WebUSB Manager",
+  "permissions": ["usb"],
+  "action": {},
+  "background": {
+    "service_worker": "background.js"
+  }
+}

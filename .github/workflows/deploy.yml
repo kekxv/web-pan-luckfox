@@ -29,6 +29,17 @@ jobs:
           npm install
           npm run build
 
+      - name: Package Chrome Extension
+        run: |
+          cp extension/* web/dist/
+          cd web/dist && zip -r ../../chrome-extension.zip .
+
+      - name: Upload Chrome Extension
+        uses: actions/upload-artifact@v4
+        with:
+          name: chrome-extension
+          path: chrome-extension.zip
+
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v3
         with:
