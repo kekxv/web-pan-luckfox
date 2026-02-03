@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StealthVault Pro</title>
+  <script type="module" crossorigin src="./assets/index-DgJeaqfr.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-6UcxpF42.css">
+</head>
+<body>
+    <div class="app-wrapper">
+        <!-- Top Navigation Bar -->
+        <nav class="navbar navbar-expand-lg border-bottom sticky-top bg-body-tertiary shadow-sm">
+            <div class="container-fluid px-4">
+                <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#" id="ui-title-link">
+                    <i class="bi bi-shield-lock-fill text-primary fs-3"></i>
+                    <span id="ui-title">StealthVault Pro</span>
+                </a>
+                
+                <div class="d-flex align-items-center gap-3">
+                    <div class="d-flex align-items-center gap-2 border-end pe-3">
+                        <span id="connection-status" class="status-dot offline"></span>
+                        <span id="status-text" class="small text-uppercase fw-bold text-muted tracking-wider">Disconnected</span>
+                        <span id="role-badge" class="badge rounded-pill bg-secondary hidden">Guest</span>
+                    </div>
+
+                    <div class="btn-group border-end pe-3" id="theme-group">
+                        <button id="btn-theme-light" class="btn btn-sm btn-link text-body p-1"><i class="bi bi-sun"></i></button>
+                        <button id="btn-theme-auto" class="btn btn-sm btn-link text-primary p-1"><i class="bi bi-circle-half"></i></button>
+                        <button id="btn-theme-dark" class="btn btn-sm btn-link text-body p-1"><i class="bi bi-moon-stars"></i></button>
+                    </div>
+
+                    <select id="lang-select" class="form-select form-select-sm border-0 bg-transparent fw-bold" style="width: auto;">
+                        <option value="zh">中文</option>
+                        <option value="en">English</option>
+                    </select>
+
+                    <button id="btn-connect" class="btn btn-primary btn-sm px-3 rounded-pill fw-bold">
+                        <i class="bi bi-usb-symbol"></i> <span id="ui-btn-connect">Connect</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Login Overlay -->
+        <div id="login-overlay" class="login-page hidden animate-in">
+            <div class="text-center p-5 card shadow-lg border-0 bg-body-tertiary" style="width: 400px; border-radius: 20px;">
+                <i class="bi bi-person-lock fs-1 text-primary mb-3"></i>
+                <h4 class="mb-4 fw-bold">授权访问</h4>
+                <div class="input-group mb-2">
+                    <span class="input-group-text"><i class="bi bi-person"></i></span>
+                    <input type="text" id="username" class="form-control" placeholder="Username">
+                </div>
+                <div class="input-group mb-3">
+                    <span class="input-group-text"><i class="bi bi-key"></i></span>
+                    <input type="password" id="password" class="form-control" placeholder="Password">
+                </div>
+                <button id="btn-login" class="btn btn-primary w-100 rounded-3 py-2 fw-bold">登录</button>
+            </div>
+        </div>
+
+        <!-- Main Workspace -->
+        <main id="main-content" class="container-fluid p-0 hidden animate-in h-100 d-flex flex-column">
+            <div class="d-flex flex-grow-1 overflow-hidden">
+                <div class="sidebar border-end bg-body-tertiary d-flex flex-column py-3 shadow-sm" style="width: 240px;">
+                    <button class="nav-link-custom active" data-tab="tab-files">
+                        <i class="bi bi-folder2-open"></i> <span id="ui-nav-files">文件管理器</span>
+                    </button>
+                    <button class="nav-link-custom" data-tab="tab-logs">
+                        <i class="bi bi-journal-text"></i> <span id="ui-nav-logs">审计日志</span>
+                    </button>
+                    <button class="nav-link-custom hidden" id="terminal-nav" data-tab="tab-terminal">
+                        <i class="bi bi-terminal"></i> <span id="ui-nav-terminal">远程终端</span>
+                    </button>
+                    <button class="nav-link-custom hidden" id="security-nav" data-tab="tab-security">
+                        <i class="bi bi-shield-shaded"></i> <span id="ui-nav-security">安全设置</span>
+                    </button>
+                    
+                    <div class="mt-auto px-3">
+                        <div id="disk-section" class="mb-2">
+                            <div class="d-flex justify-content-between x-small text-muted mb-1">
+                                <span id="disk-label">存储空间</span>
+                                <span id="disk-text">0 / 0</span>
+                            </div>
+                            <div class="progress" style="height: 4px; background: rgba(0,0,0,0.1);">
+                                <div id="disk-bar" class="progress-bar bg-primary" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex-grow-1 overflow-auto bg-body p-4">
+                    <!-- Files Tab -->
+                    <div class="tab-pane-custom active" id="tab-files">
+                        <div class="explorer-container mb-3">
+                            <div class="d-flex gap-2 align-items-center bg-body-tertiary p-2 border rounded-1 shadow-sm mb-2">
+                                <div class="btn-group">
+                                    <button id="btn-back" class="btn btn-sm btn-outline-secondary border-0" title="上一页"><i class="bi bi-arrow-left"></i></button>
+                                    <button id="btn-home" class="btn btn-sm btn-outline-secondary border-0" title="主页"><i class="bi bi-house"></i></button>
+                                </div>
+                                <div class="input-group input-group-sm flex-grow-1">
+                                    <span class="input-group-text bg-transparent border-0 pe-0"><i class="bi bi-folder2 text-primary"></i></span>
+                                    <input type="text" id="address-bar" class="form-control border-0 bg-transparent fw-medium" placeholder="Root/">
+                                </div>
+                                <button id="btn-refresh-top" class="btn btn-sm btn-link text-secondary p-1"><i class="bi bi-arrow-clockwise"></i></button>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center px-1">
+                                <div class="d-flex gap-2">
+                                    <button id="btn-upload" class="btn btn-primary btn-sm rounded-1 px-3 d-flex align-items-center gap-2">
+                                        <i class="bi bi-cloud-arrow-up"></i> <span id="ui-btn-upload">上传</span>
+                                    </button>
+                                    <button id="btn-mkdir" class="btn btn-light btn-sm border rounded-1 px-2" title="新建文件夹">
+                                        <i class="bi bi-folder-plus text-warning"></i>
+                                    </button>
+                                    <input type="file" id="file-upload" class="hidden" multiple>
+                                </div>
+                                <nav aria-label="breadcrumb">
+                                    <ol class="breadcrumb m-0 small" id="ui-breadcrumb"></ol>
+                                </nav>
+                            </div>
+                        </div>
+                        <div class="explorer-view border rounded-1 position-relative" id="drop-zone">
+                            <div id="drop-overlay" class="hidden">
+                                <div class="overlay-content">
+                                    <i class="bi bi-cloud-arrow-up fs-1"></i>
+                                    <p class="m-0 fw-bold">松开以开始上传</p>
+                                </div>
+                            </div>
+                            <table class="table table-hover align-middle mb-0 explorer-table">
+                                <thead class="table-light">
+                                    <tr><th class="ps-4">名称</th><th>修改日期</th><th>类型</th><th>大小</th><th class="text-end pe-4">操作</th></tr>
+                                </thead>
+                                <tbody id="file-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Logs Tab -->
+                    <div class="tab-pane-custom" id="tab-logs">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="m-0 fw-bold" id="ui-logs-header">审计追踪</h5>
+                            <button id="btn-get-log" class="btn btn-outline-primary btn-sm rounded-pill px-3">导出日志</button>
+                        </div>
+                        <div id="logs" class="audit-log-container border rounded p-3"></div>
+                    </div>
+
+                    <!-- Terminal Tab -->
+                    <div class="tab-pane-custom h-100" id="tab-terminal">
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="m-0 fw-bold text-success"><i class="bi bi-terminal me-2"></i>Secure Shell</h5>
+                            <span class="badge bg-success-subtle text-success border border-success-subtle">Auto-Active</span>
+                        </div>
+                        <div id="terminal-container" class="terminal-frame border shadow"></div>
+                    </div>
+
+                    <!-- Security Tab -->
+                    <div class="tab-pane-custom" id="tab-security">
+                        <div class="row g-4">
+                            <div class="col-12">
+                                <div class="card border-0 bg-body-tertiary shadow-sm p-4">
+                                    <h5 class="fw-bold mb-3"><i class="bi bi-gear-fill me-2 text-primary"></i>系统配置</h5>
+                                    <div class="input-group">
+                                        <span class="input-group-text">存储根目录</span>
+                                        <input type="text" id="config-storage-path" class="form-control" placeholder="/root/vault">
+                                        <button id="btn-update-config" class="btn btn-primary px-4">更新路径</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <h5 class="fw-bold mb-3"><i class="bi bi-people-fill me-2 text-primary"></i>用户权限管理</h5>
+                                <div class="row g-4" id="user-list-container"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Global Loading & Progress Overlay -->
+    <div class="modal fade" id="progressModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow-lg" style="background: rgba(30, 34, 38, 0.9); backdrop-filter: blur(10px); border-radius: 15px;">
+                <div class="modal-body p-5 text-center text-white">
+                    <div class="spinner-border text-primary mb-4" role="status" style="width: 3rem; height: 3rem;"></div>
+                    <h5 id="progress-title" class="fw-bold mb-3">处理中...</h5>
+                    <div class="progress bg-dark mb-3" style="height: 6px;">
+                        <div id="op-progress-bar" class="progress-bar progress-bar-striped progress-bar-animated" style="width: 0%"></div>
+                    </div>
+                    <p id="progress-detail" class="small text-muted mb-0">请勿关闭浏览器或断开连接</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
