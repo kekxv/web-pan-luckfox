@@ -1,0 +1,35 @@
+#!/bin/sh
+#
+# Luckfox StealthVault Pro 自启动脚本
+#
+
+DAEMON_PATH="/root/luckfox-pan/device/usb_daemon.py"
+LOG_FILE="/var/log/vault.log"
+
+case "$1" in
+  start)
+    echo "Starting StealthVault Pro..."
+    # 确保存储目录存在
+    mkdir -p /root/vault
+    # 启动 Python 后端程序并挂到后台
+    python3 "$DAEMON_PATH" > "$LOG_FILE" 2>&1 &
+    echo "StealthVault Pro started."
+    ;;
+  stop)
+    echo "Stopping StealthVault Pro..."
+    # 停止进程并尝试解绑 UDC (通过发信号让 Python 触发 KeyboardInterrupt 逻辑)
+    pkill -f "python3 $DAEMON_PATH"
+    sleep 1
+    # 强制清理 UDC
+    echo "" > /sys/kernel/config/usb_gadget/rockchip/UDC 2>/dev/null
+    ;;
+  restart|reload)
+    $0 stop
+    $0 start
+    ;;
+  *)
+    echo "Usage: $0 {start|stop|restart}"
+    exit 1
+esac
+
+exit $?

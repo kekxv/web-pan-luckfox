@@ -1,0 +1,168 @@
+@import 'bootstrap/dist/css/bootstrap.min.css';
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+
+:root {
+    --primary-color: #0078d4;
+    --sidebar-bg: #f3f3f3;
+    --explorer-hover: #edebe9;
+    --text-main: #323130;
+}
+
+[data-bs-theme="dark"] {
+    --sidebar-bg: #252526;
+    --explorer-hover: #2a2d2e;
+    --text-main: #cccccc;
+}
+
+body {
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    color: var(--text-main);
+}
+
+.app-wrapper {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.hidden { display: none !important; }
+
+/* Connection Dot */
+.status-dot {
+    height: 8px; width: 8px; border-radius: 50%; display: inline-block;
+}
+.online { background-color: #107c10; box-shadow: 0 0 8px #107c10; }
+.offline { background-color: #a4262c; }
+
+/* Sidebar Navigation */
+.nav-link-custom {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 24px;
+    border: none;
+    background: transparent;
+    width: 100%;
+    text-align: left;
+    color: var(--text-main);
+    font-size: 0.9rem;
+    transition: all 0.15s ease;
+}
+
+.nav-link-custom:hover { background-color: var(--explorer-hover); }
+.nav-link-custom.active {
+    background-color: var(--explorer-hover);
+    border-left: 4px solid var(--primary-color);
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.nav-link-custom i { font-size: 1.1rem; }
+
+/* Explorer Table Style */
+.explorer-view {
+    background-color: var(--bs-body-bg);
+}
+
+.explorer-table {
+    font-size: 0.875rem;
+}
+
+.explorer-table thead th {
+    font-weight: 400;
+    color: #605e5c;
+    border-top: none;
+    background-color: var(--bs-tertiary-bg);
+}
+
+.explorer-table tbody tr {
+    cursor: default;
+    border-bottom: 1px solid rgba(0,0,0,0.03);
+}
+
+[data-bs-theme="dark"] .explorer-table tbody tr {
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+
+.explorer-table tbody tr:hover {
+    background-color: var(--explorer-hover) !important;
+}
+
+/* Login Overlay */
+.login-page {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: var(--bs-body-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Audit Log Container */
+.audit-log-container {
+    height: 500px;
+    overflow-y: auto;
+    background-color: var(--bs-tertiary-bg);
+    font-family: "Cascadia Code", Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Terminal */
+.terminal-frame {
+    background: black;
+    padding: 10px;
+    height: calc(100% - 50px);
+    overflow: hidden; /* 彻底禁止外部滚动条 */
+}
+
+.xterm-viewport::-webkit-scrollbar {
+    width: 8px;
+}
+.xterm-viewport::-webkit-scrollbar-track {
+    background: #000;
+}
+.xterm-viewport::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 4px;
+}
+.xterm-viewport::-webkit-scrollbar-thumb:hover {
+    background: #444;
+}
+
+/* Utils */
+.x-small { font-size: 0.75rem; }
+.btn-xs { padding: 0.1rem 0.4rem; font-size: 0.7rem; }
+
+.animate-in {
+    animation: fadeIn 0.3s ease-out forwards;
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+#drop-overlay {
+    position: absolute; inset: 0; z-index: 10;
+    background: rgba(0, 120, 212, 0.1);
+    backdrop-filter: blur(4px);
+    display: flex; align-items: center; justify-content: center;
+    border: 2px dashed var(--primary-color);
+}
+
+.breadcrumb-item + .breadcrumb-item::before { content: ">"; }
+
+.folder-row { cursor: pointer !important; }
+.folder-row i { color: #ffb900 !important; }
+
+.tab-pane-custom {
+    display: none;
+    height: 100%;
+}
+.tab-pane-custom.active {
+    display: block;
+}

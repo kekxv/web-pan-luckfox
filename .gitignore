@@ -1,0 +1,6 @@
+/.idea/
+/node_modules/
+.gemini*
+dist/
+node_modules/
+installer.sh
